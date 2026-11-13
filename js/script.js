@@ -9,10 +9,12 @@ const formTelefone = document.getElementById('telefone');
 const formMensagem = document.getElementById('mensagem');
 const utm = window.TorrinhaUTM;
 let trackingConsent = false;
+// Conta Google Ads "caverna torrinha" (AW-18563514092): Clique WhatsApp, Formulário Enviado, Clique Telefone.
+const ADS_CONVERSION_ID = 'AW-18563514092';
 const ADS_CONVERSION_LABELS = Object.freeze({
-  clique_whatsapp: 'nyTcCIyR6ZsdEIXSzfVE',
-  generate_lead: 'gZQeCL3j6ZsdEIXSzfVE',
-  clique_telefone: '8a_sCOTq55sdEIXSzfVE'
+  clique_whatsapp: 'yGkxCJCF7LcdEOz94pNF',
+  generate_lead: 'ETn_CJaF7LcdEOz94pNF',
+  clique_telefone: 'W-POCJOF7LcdEOz94pNF'
 });
 const isPixel = (v) => /^\d{15,16}$/.test(v || '');
 const initTracking = () => {
@@ -51,7 +53,7 @@ const prepareWhatsApp = (button) => { if (!button.dataset.waBase) button.dataset
 
 Origem: ${origem}` : text); button.href = url.toString(); button.dataset.utmOrigem = origem; if (new URLSearchParams(window.location.search).get('utm_debug') === '1') console.debug('[UTM]', { captured: currentUtm, origem, href: button.href }); };
 const canTag = () => typeof window.gtag === 'function';
-const sendConversion = (eventName) => { const label = ADS_CONVERSION_LABELS[eventName]; if (label && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: `AW-18500249861/${label}` }); };
+const sendConversion = (eventName) => { const label = ADS_CONVERSION_LABELS[eventName]; if (label && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: `${ADS_CONVERSION_ID}/${label}` }); };
 const trackWhatsAppClick = (button) => { prepareWhatsApp(button); const data = { ...trackingData(), local_botao: button.dataset.origem || 'outro', roteiro: button.dataset.roteiro || button.closest('[data-route]')?.dataset.route || '' }; if (!canTag()) return; window.gtag('event', 'clique_whatsapp', { ...data, transport_type: 'beacon' }); sendConversion('clique_whatsapp'); };
 document.addEventListener('click', (event) => { const link = event.target.closest('a[href]'); if (!link) return; const href = link.href.toLowerCase(); if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) trackWhatsAppClick(link); if (href.startsWith('tel:') && canTag()) { window.gtag('event', 'clique_telefone', { local_botao: link.dataset.origem || 'outro' }); sendConversion('clique_telefone'); } });
 ['mousedown', 'touchstart', 'focusin'].forEach(type => document.addEventListener(type, event => { const button = event.target.closest('a[href^="https://wa.me"], a[href^="https://api.whatsapp.com"]'); if (button) prepareWhatsApp(button); }, type === 'touchstart' ? { passive: true } : undefined));
