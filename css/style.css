@@ -58,7 +58,7 @@ img{max-width:100%;display:block}
   background-repeat:no-repeat;
   filter:brightness(.72) saturate(1.18) contrast(1.04);
   transform:scale(1.12);
-  transition:opacity 1.1s ease, transform 1.1s ease, background-image .35s ease;
+  transition:opacity 1.1s ease;
   will-change:opacity, transform;
 }
 .scroll-bg__layer--a{opacity:1}
@@ -74,7 +74,6 @@ img{max-width:100%;display:block}
 /* Header / nav */
 header{
   position:sticky;top:0;z-index:30;
-  backdrop-filter:blur(18px);
   background:rgba(10,10,10,.96);
   border-bottom:1px solid var(--line);
   transition:transform .28s ease;
@@ -191,7 +190,6 @@ h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:10ch}
   padding:12px 14px;border-radius:14px;
   background:rgba(8,7,6,.72);
   border:1px solid rgba(255,255,255,.08);
-  backdrop-filter:blur(10px);
   z-index:2;
 }
 .hero-copy strong{display:block;font-size:.95rem;color:var(--amber-2);margin-bottom:4px}
@@ -205,7 +203,6 @@ h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:10ch}
   background:rgba(8,7,6,.72);
   border:1px solid rgba(255,255,255,.08);
   border-radius:12px;padding:12px;
-  backdrop-filter:blur(8px)
 }
 .stat strong{display:block;font-family:"JetBrains Mono",monospace;font-size:1.05rem;color:var(--amber-2)}
 .stat span{color:#d8d2c6;font-size:.9rem}
@@ -255,7 +252,6 @@ section{padding:42px 0}
 .route{
   background:linear-gradient(180deg, rgba(18,16,14,.74), rgba(18,16,14,.56));
   border-color:rgba(255,255,255,.08);
-  backdrop-filter:blur(8px);
   display:flex;
   flex-direction:column;
   gap:8px;
@@ -374,7 +370,6 @@ details{background:rgba(255,255,255,.03);border:1px solid var(--line);border-rad
 #faq details{
   background:rgba(8,7,6,.42);
   border-color:rgba(255,255,255,.10);
-  backdrop-filter:blur(6px);
 }
 #faq .section-head h2,#faq .section-head p{color:#f1ece4}
 #faq summary{color:#f3efe8}
@@ -635,7 +630,7 @@ footer{padding:26px 0 42px;color:var(--muted);border-top:1px solid var(--line)}
 }
 .route .btn-whatsapp:hover{background:linear-gradient(180deg,#54e987,#20bd65);box-shadow:0 12px 28px rgba(25,169,87,.4)}
 .route-modal__whatsapp{margin-top:18px;width:100%;justify-content:center}
-.cookie-banner{position:fixed;left:50%;bottom:18px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(980px,calc(100% - 32px));padding:14px 16px 14px 20px;border:1px solid rgba(255,203,115,.2);border-radius:20px;background:linear-gradient(110deg,rgba(25,21,17,.98),rgba(14,13,12,.96));box-shadow:0 20px 55px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.03);backdrop-filter:blur(18px);transform:translateX(-50%)}
+.cookie-banner{position:fixed;left:50%;bottom:18px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(980px,calc(100% - 32px));padding:14px 16px 14px 20px;border:1px solid rgba(255,203,115,.2);border-radius:20px;background:linear-gradient(110deg,rgba(25,21,17,.98),rgba(14,13,12,.96));box-shadow:0 20px 55px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.03);transform:translateX(-50%)}
 .cookie-banner[hidden]{display:none}
 .cookie-banner p{position:relative;margin:0;color:var(--text);font-size:.86rem;line-height:1.45}.cookie-banner p::before{content:"●";display:inline-block;margin-right:9px;color:var(--amber-2);font-size:.7rem;vertical-align:1px}.cookie-banner a{color:var(--amber-2);font-weight:700;text-underline-offset:3px}.cookie-banner>div{display:flex;gap:8px;flex-shrink:0}.cookie-banner .btn{min-height:40px;padding:0 16px;border-radius:999px;font-size:.82rem}.cookie-banner #acceptCookies{border-color:transparent;background:linear-gradient(180deg,var(--amber-2),var(--amber));color:#261506}.cookie-banner #rejectCookies{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text)}.cookie-banner .btn:hover{transform:translateY(-1px)}
 

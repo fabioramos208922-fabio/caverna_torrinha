@@ -191,15 +191,15 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 const routeCards = Array.from(document.querySelectorAll('.route[data-route]'));
 const bgImages = [
-  'assets/3flor.jpg',
-  'assets/agulha-1.jpg',
-  'assets/bolha.jpg',
-  'assets/cavidade.jpg',
-  'assets/cristal.png',
-  'assets/drinki.jpg',
-  'assets/flor.png',
-  'assets/salao-branco.jpg',
-  'assets/vulcao.jpg'
+  'assets/opt/3flor.webp',
+  'assets/opt/agulha-1.webp',
+  'assets/opt/bolha.webp',
+  'assets/opt/cavidade.webp',
+  'assets/opt/cristal.webp',
+  'assets/opt/drinki.webp',
+  'assets/opt/flor.webp',
+  'assets/opt/salao-branco.webp',
+  'assets/opt/vulcao.webp'
 ];
 let activeBgIndex = -1;
 let showingA = true;
@@ -392,10 +392,14 @@ const closeLightbox = () => {
 };
 
 reveals.forEach(section => observer.observe(section));
-window.addEventListener('scroll', updateDepth, { passive: true });
-window.addEventListener('resize', updateDepth);
-window.addEventListener('scroll', updateBackgroundMotion, { passive: true });
-window.addEventListener('resize', updateBackgroundMotion);
+let motionTicking = false;
+const scheduleMotion = () => {
+  if (motionTicking) return;
+  motionTicking = true;
+  window.requestAnimationFrame(() => { updateDepth(); updateBackgroundMotion(); motionTicking = false; });
+};
+window.addEventListener('scroll', scheduleMotion, { passive: true });
+window.addEventListener('resize', scheduleMotion);
 cards.forEach((el, index) => {
   el.style.setProperty('--delay', `${Math.min(index * 70, 420)}ms`);
   el.addEventListener('mousemove', (event) => {
