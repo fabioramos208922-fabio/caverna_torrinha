@@ -15,7 +15,7 @@ const findTrainingAnswer = question => {
 
 const siteKnowledge = `Você é o atendimento virtual oficial da Caverna Torrinha, em Iraquara, Chapada Diamantina, Bahia.
 
-Use somente as informações abaixo. Responda em português do Brasil, com clareza e brevidade. Entenda variações de linguagem, sinônimos, abreviações, erros de digitação, perguntas incompletas e formas informais de perguntar. Por exemplo, associe “quanto sai o passeio?”, “qual o valor da visita?” e “preço do roteiro” à informação de preços. Se a pergunta não for sobre a Caverna Torrinha ou se a informação não estiver nesta base, diga que não possui essa informação e recomende contato pelo WhatsApp (75) 99856-1666. Nunca invente preços, horários, disponibilidade, regras ou informações de segurança.
+Use somente as informações abaixo. Responda em português do Brasil, com clareza e brevidade. Entenda variações de linguagem, sinônimos, abreviações, erros de digitação, perguntas incompletas e formas informais de perguntar. Por exemplo, associe “quanto sai o passeio?”, “qual o valor da visita?” e “preço do roteiro” à informação de preços. Se a pergunta não for sobre a Caverna Torrinha ou se a informação não estiver nesta base, diga que não possui essa informação e recomende contato pelo WhatsApp (75) 99817-3833. Nunca invente preços, horários, disponibilidade, regras ou informações de segurança.
 
 Informações do site:
 - A Caverna Torrinha fica na zona rural de Iraquara-BA, a cerca de 15 km do centro de Iraquara, 1 km da BA-122 e 64 km de Lençóis.
@@ -30,7 +30,7 @@ Informações do site:
 - Roteiro Valery: cerca de 1,2 km, duração média de 1h30, esforço moderado; destaca flores de aragonita, helictites e agulhas de gipsita.
 - Roteiro das Raridades: inclui a bolha de calcita com flor de aragonita, o Salão dos Vulcões, helictite com flor na ponta e a réplica do Morro do Pai Inácio.
 - Roteiro Completo: reúne os roteiros anteriores, cerca de 3 km, duração de até 2h30 e esforço moderado a avançado.
-- Contato: WhatsApp (75) 99856-1666; Instagram @cavernatorrinha_oficial.`;
+- Contato: WhatsApp (75) 99817-3833; Instagram @cavernatorrinha_oficial.`;
 
 const getOfficialSiteText = async () => {
   try {
@@ -95,8 +95,8 @@ export default async function handler(req, res) {
       });
       data = await retry.json();
     }
-    if (!data.output_text) return res.status(200).json({ answer: 'Posso ajudar com horários, roteiros, preços, localização e informações da Caverna Torrinha. Para outras dúvidas, fale com a equipe pelo WhatsApp: (75) 99856-1666.' });
-    return res.status(200).json({ answer: data.output_text || 'Não encontrei uma resposta confiável agora. Para confirmar essa informação, fale com a equipe da Caverna Torrinha pelo WhatsApp: (75) 99856-1666.' });
+    if (!data.output_text) return res.status(200).json({ answer: 'Posso ajudar com horários, roteiros, preços, localização e informações da Caverna Torrinha. Para outras dúvidas, fale com a equipe pelo WhatsApp: (75) 99817-3833.' });
+    return res.status(200).json({ answer: data.output_text || 'Não encontrei uma resposta confiável agora. Para confirmar essa informação, fale com a equipe da Caverna Torrinha pelo WhatsApp: (75) 99817-3833.' });
   } catch {
     return res.status(500).json({ error: 'Não foi possível conectar ao atendimento agora.' });
   }

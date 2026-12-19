@@ -316,7 +316,7 @@ const buildWhatsAppLink = () => {
     mensagem ? `Mensagem: ${mensagem}` : null,
     getOrigem() ? `Origem: ${getOrigem()}` : null
   ].filter(Boolean);
-  return `https://wa.me/5575998561666?text=${encodeURIComponent(parts.join('\n'))}`;
+  return `https://wa.me/5575998173833?text=${encodeURIComponent(parts.join('\n'))}`;
 };
 
 const renderRouteModal = (routeKey) => {
@@ -341,7 +341,7 @@ const renderRouteModal = (routeKey) => {
   cta.dataset.routeSpecs = [`Ol\u00e1! Vim pelo site da Caverna Torrinha e gostaria de informa\u00e7\u00f5es sobre o ${data.kicker} e os outros roteiros dispon\u00edveis.`, `Acesso: ${data.stats.find(([label]) => label === 'Acesso' || label === 'Acesso a p\u00e9')?.[1] || ''}`, `Dura\u00e7\u00e3o: ${data.stats.find(([label]) => label === 'Dura\u00e7\u00e3o')?.[1] || ''}`, `Valor: ${data.stats.find(([label]) => label === 'Valor por pessoa')?.[1] || ''}`].join('\n');
   cta.target = '_blank';
   cta.rel = 'noopener';
-  cta.href = `https://wa.me/5575998561666?text=${encodeURIComponent(`Olá! Vi o site da Caverna Torrinha e quero reservar o ${data.kicker}.`)}`;
+  cta.href = `https://wa.me/5575998173833?text=${encodeURIComponent(`Olá! Vi o site da Caverna Torrinha e quero reservar o ${data.kicker}.`)}`;
   cta.textContent = 'Reservar este roteiro no WhatsApp';
   routeModal.querySelector('.route-modal__panel').appendChild(cta);
   prepareWhatsApp(cta);
