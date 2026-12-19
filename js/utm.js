@@ -1,7 +1,7 @@
 // Identifica de onde o visitante veio (UTM, cliques de anúncio e site de origem)
 // e monta um texto legível que vai junto na mensagem do WhatsApp.
 (function (root, factory) { const api = factory(); if (typeof module !== 'undefined' && module.exports) module.exports = api; if (root) root.TorrinhaUTM = api; })(typeof window !== 'undefined' ? window : globalThis, function () {
-  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'msclkid', 'fbclid'];
   const normalize = (value) => String(value || '').trim().toLowerCase().slice(0, 60).replace(/[^a-z0-9_.%\-]/g, '_');
   const ownHosts = ['cavernatorrinha.com', 'fabioramos208922-fabio.github.io'];
 
@@ -25,10 +25,11 @@
   const read = (search, referrer) => {
     const p = new URLSearchParams(search || '');
     const out = {};
-    keys.forEach((k) => { const v = p.get(k); if (v) out[k] = k === 'fbclid' ? 'sim' : normalize(v); });
+    keys.forEach((k) => { const v = p.get(k); if (v) out[k] = (k === 'fbclid' || k === 'msclkid') ? 'sim' : normalize(v); });
     const googleAds = out.gclid || out.gbraid || out.wbraid;
     if (!out.utm_source) {
       if (googleAds) { out.utm_source = 'google'; out.utm_medium = out.utm_medium || 'cpc'; }
+      else if (out.msclkid) { out.utm_source = 'bing'; out.utm_medium = out.utm_medium || 'cpc'; }
       else if (out.fbclid) { out.utm_source = 'meta'; out.utm_medium = out.utm_medium || 'social'; }
       else {
         let host = '';

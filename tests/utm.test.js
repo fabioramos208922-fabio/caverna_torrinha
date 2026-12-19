@@ -13,6 +13,9 @@ t(origem(read('?utm_source=google&utm_medium=cpc&utm_campaign=caverna_chapada&ut
 // Google orgânico e outros buscadores
 t(origem(read('', 'https://www.google.com.br/')), 'Google (pesquisa orgânica)');
 t(origem(read('', 'https://www.bing.com/search?q=x')), 'Bing (pesquisa orgânica)');
+// Anúncio da Microsoft (Bing Ads): msclkid
+t(origem(read('?msclkid=abc', 'https://www.bing.com/')), 'Anúncio Bing');
+t(read('?msclkid=abc', '').utm_medium, 'cpc');
 // Redes sociais
 t(origem(read('?fbclid=x', '')), 'Facebook/Instagram');
 t(origem(read('', 'https://l.instagram.com/')), 'Instagram');

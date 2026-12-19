@@ -237,11 +237,21 @@ const routeDetails = {
     notes: 'É a melhor opção para quem quer sair com a noção mais completa da geologia, do percurso e das principais formações do local.'
   }
 };
+// Mensagem do roteiro: só entra a linha que tem valor (ex.: Raridades não tem distância).
+const routeSpecsText = (data) => {
+  const stat = (...labels) => data.stats.find(([label]) => labels.includes(label))?.[1] || '';
+  return [
+    `Ol\u00e1! Vim pelo site da Caverna Torrinha e gostaria de informa\u00e7\u00f5es sobre o ${data.kicker} e os outros roteiros dispon\u00edveis.`,
+    ['Acesso', stat('Acesso', 'Acesso a p\u00e9')],
+    ['Dura\u00e7\u00e3o', stat('Dura\u00e7\u00e3o')],
+    ['Valor', stat('Valor por pessoa')]
+  ].map((item) => Array.isArray(item) ? (item[1] ? `${item[0]}: ${item[1]}` : null) : item).filter(Boolean).join('\n');
+};
 routeCards.forEach((card) => {
   const data = routeDetails[card.dataset.route];
   const button = card.querySelector('.btn-whatsapp');
   if (!data || !button) return;
-  button.dataset.routeSpecs = [`Ol\u00e1! Vim pelo site da Caverna Torrinha e gostaria de informa\u00e7\u00f5es sobre o ${data.kicker} e os outros roteiros dispon\u00edveis.`, `Acesso: ${data.stats.find(([label]) => label === 'Acesso' || label === 'Acesso a p\u00e9')?.[1] || ''}`, `Dura\u00e7\u00e3o: ${data.stats.find(([label]) => label === 'Dura\u00e7\u00e3o')?.[1] || ''}`, `Valor: ${data.stats.find(([label]) => label === 'Valor por pessoa')?.[1] || ''}`].join('\n');
+  button.dataset.routeSpecs = routeSpecsText(data);
 });
 const galleryInfo = [
   { kicker: 'Formações', title: 'Salão principal', text: 'Uma vista ampla da caverna, com destaque para os salões e o relevo das formações.' },
@@ -338,7 +348,7 @@ const renderRouteModal = (routeKey) => {
   const cta = document.createElement('a');
   cta.className = 'btn btn-primary btn-whatsapp route-modal__whatsapp';
   cta.dataset.origem = `modal-${routeKey}`;
-  cta.dataset.routeSpecs = [`Ol\u00e1! Vim pelo site da Caverna Torrinha e gostaria de informa\u00e7\u00f5es sobre o ${data.kicker} e os outros roteiros dispon\u00edveis.`, `Acesso: ${data.stats.find(([label]) => label === 'Acesso' || label === 'Acesso a p\u00e9')?.[1] || ''}`, `Dura\u00e7\u00e3o: ${data.stats.find(([label]) => label === 'Dura\u00e7\u00e3o')?.[1] || ''}`, `Valor: ${data.stats.find(([label]) => label === 'Valor por pessoa')?.[1] || ''}`].join('\n');
+  cta.dataset.routeSpecs = routeSpecsText(data);
   cta.target = '_blank';
   cta.rel = 'noopener';
   cta.href = `https://wa.me/5575998173833?text=${encodeURIComponent(`Olá! Vi o site da Caverna Torrinha e quero reservar o ${data.kicker}.`)}`;
