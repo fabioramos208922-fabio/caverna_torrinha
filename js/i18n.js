@@ -19,7 +19,7 @@
     ['Contato', 'Contact', 'Contacto'],
     ['Idioma', 'Language', 'Idioma'],
     // Hero
-    ['Iraquara, Chapada Diamantina, Bahia', 'Iraquara, Chapada Diamantina, Bahia, Brazil', 'Iraquara, Chapada Diamantina, Bahía, Brasil'],
+    ['Caverna Torrinha · Iraquara, Chapada Diamantina, Bahia', 'Torrinha Cave · Iraquara, Chapada Diamantina, Brazil', 'Cueva Torrinha · Iraquara, Chapada Diamantina, Brasil'],
     ['A caverna mais completa do Brasil', 'The most complete cave in Brazil', 'La cueva más completa de Brasil'],
     ['Uma concentração rara de formações naturais, salões amplos e roteiros guiados que revelam por que a Torrinha é referência em espeleoturismo no Brasil.', 'A rare concentration of natural formations, vast chambers and guided tours that show why Torrinha is a benchmark for cave tourism in Brazil.', 'Una rara concentración de formaciones naturales, amplios salones y recorridos guiados que muestran por qué Torrinha es referencia del espeleoturismo en Brasil.'],
     ['Agendar visita pelo WhatsApp', 'Book a visit on WhatsApp', 'Reservar visita por WhatsApp'],
@@ -315,8 +315,8 @@
     ['Detalhes da Torrinha', 'Torrinha details', 'Detalles de Torrinha'],
     ['Texturas e formas naturais que revelam a riqueza geológica das galerias.', 'Natural textures and shapes that reveal the geological richness of the galleries.', 'Texturas y formas naturales que revelan la riqueza geológica de las galerías.'],
     // Título e descrição da página
-    ['Caverna Torrinha | Passeio de caverna em Iraquara, Chapada Diamantina', 'Torrinha Cave | Cave tour in Iraquara, Chapada Diamantina, Brazil', 'Cueva Torrinha | Paseo por la cueva en Iraquara, Chapada Diamantina, Brasil'],
-    ['Caverna Torrinha, uma das cavernas mais completas do Brasil, em Iraquara, Chapada Diamantina, Bahia.', 'Torrinha Cave, one of the most complete caves in Brazil, in Iraquara, Chapada Diamantina, Bahia.', 'Cueva Torrinha, una de las cuevas más completas de Brasil, en Iraquara, Chapada Diamantina, Bahía.']
+    ['Caverna Torrinha em Iraquara | Passeio guiado na Chapada Diamantina', 'Torrinha Cave in Iraquara | Guided cave tour in Chapada Diamantina, Brazil', 'Cueva Torrinha en Iraquara | Paseo guiado en la Chapada Diamantina, Brasil'],
+    ['Passeio guiado na Caverna Torrinha, em Iraquara, Chapada Diamantina (BA): flores de aragonita, agulhas de gipsita e 4 roteiros a partir de R$ 40, todos os dias.', 'Guided tours of Torrinha Cave in Iraquara, Chapada Diamantina, Brazil: aragonite flowers, gypsum needles and 4 tours from R$ 40, every day.', 'Paseo guiado por la Cueva Torrinha, en Iraquara, Chapada Diamantina, Brasil: flores de aragonita, agujas de yeso y 4 recorridos desde R$ 40, todos los días.']
   ];
 
   const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
@@ -324,6 +324,9 @@
   rows.forEach(([pt, en, es]) => { dict.en.set(norm(pt), en); dict.es.set(norm(pt), es); });
 
   const pick = () => {
+    // Google, Bing e outros robôs de busca sempre leem o site em português (o idioma principal).
+    if (/bot|crawl|spider|slurp|lighthouse|Google-InspectionTool/i.test(navigator.userAgent || '')) return 'pt';
+    try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) return q; } catch {}
     try { const saved = localStorage.getItem(STORE); if (LANGS.includes(saved)) return saved; } catch {}
     const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pt']);
     for (const tag of list) {
