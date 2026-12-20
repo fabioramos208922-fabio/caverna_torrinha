@@ -43,7 +43,7 @@ document.getElementById('rejectCookies')?.addEventListener('click', () => saveCo
 const currentUtm = {};
 // Origem desta visita. Com consentimento, fica guardada na sessão para não virar "acesso direto" ao recarregar.
 try {
-  const values = utm.read(window.location.search, document.referrer);
+  const values = utm.read(window.location.search, document.referrer, navigator.userAgent);
   let consent = false; try { consent = localStorage.getItem('torrinha_cookie_consent') === 'accepted'; } catch {}
   let saved = null; if (consent) { try { saved = JSON.parse(sessionStorage.getItem('torrinha_origem') || 'null'); } catch {} }
   Object.assign(currentUtm, !utm.hasNewInfo(values) && saved ? saved : values);
