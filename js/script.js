@@ -8,6 +8,8 @@ const formEmail = document.getElementById('email');
 const formTelefone = document.getElementById('telefone');
 const formMensagem = document.getElementById('mensagem');
 const utm = window.TorrinhaUTM;
+const t = (s, vars) => (window.TorrinhaI18n ? window.TorrinhaI18n.t(s, vars) : s);
+const langLine = () => { const i18n = window.TorrinhaI18n; return i18n && i18n.lang !== 'pt' ? `Idioma do visitante: ${i18n.langName()}` : ''; };
 let trackingConsent = false;
 // Conta Google Ads "caverna torrinha" (AW-18563514092): Clique WhatsApp, Formulário Enviado, Clique Telefone.
 const ADS_CONVERSION_ID = 'AW-18563514092';
@@ -49,9 +51,9 @@ try {
 } catch {}
 const getOrigem = () => utm.origem(currentUtm);
 const trackingData = () => Object.fromEntries(Object.entries(currentUtm).filter(([, v]) => v));
-const prepareWhatsApp = (button) => { if (!button.dataset.waBase) button.dataset.waBase = button.getAttribute('href') || ''; const url = new URL(button.dataset.waBase, window.location.href); const text = button.dataset.routeSpecs || url.searchParams.get('text') || ''; const origem = getOrigem(); url.searchParams.set('text', origem ? `${text}
+const prepareWhatsApp = (button) => { if (!button.dataset.waBase) button.dataset.waBase = button.getAttribute('href') || ''; const url = new URL(button.dataset.waBase, window.location.href); if (!button.dataset.waText) button.dataset.waText = url.searchParams.get('text') || ''; const text = button.dataset.routeSpecs || t(button.dataset.waText); const origem = getOrigem(); const extra = [langLine(), origem ? `Origem: ${origem}` : ''].filter(Boolean).join('\n'); url.searchParams.set('text', extra ? `${text}
 
-Origem: ${origem}` : text); button.href = url.toString(); button.dataset.utmOrigem = origem; if (new URLSearchParams(window.location.search).get('utm_debug') === '1') console.debug('[UTM]', { captured: currentUtm, origem, href: button.href }); };
+${extra}` : text); button.href = url.toString(); button.dataset.utmOrigem = origem; if (new URLSearchParams(window.location.search).get('utm_debug') === '1') console.debug('[UTM]', { captured: currentUtm, origem, href: button.href }); };
 const canTag = () => typeof window.gtag === 'function';
 const sendConversion = (eventName) => { const label = ADS_CONVERSION_LABELS[eventName]; if (label && typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: `${ADS_CONVERSION_ID}/${label}` }); };
 const trackWhatsAppClick = (button) => { prepareWhatsApp(button); const data = { ...trackingData(), local_botao: button.dataset.origem || 'outro', roteiro: button.dataset.roteiro || button.closest('[data-route]')?.dataset.route || '' }; if (!canTag()) return; window.gtag('event', 'clique_whatsapp', { ...data, transport_type: 'beacon' }); sendConversion('clique_whatsapp'); };
@@ -226,7 +228,7 @@ const routeDetails = {
     kicker: 'Roteiro das Raridades',
     title: 'O percurso mais detalhado',
     summary: 'Esse roteiro junta algumas das formações mais incomuns da Torrinha em um trajeto pensado para quem quer observar tudo com calma.',
-    stats: [['Duração', 'Aproximadamente 1h40'], ['Esforço', 'Moderado'], ['Valor por pessoa', 'R$ 80,00'], ['Destaque', 'Bolha de calcita com flor']],
+    stats: [['Acesso', 'Cerca de 2,0 km'], ['Duração', 'Aproximadamente 1h40'], ['Esforço', 'Moderado'], ['Valor por pessoa', 'R$ 80,00'], ['Destaque', 'Bolha de calcita com flor']],
     notes: 'Inclui o Salão dos Vulcões, helictite com flor na ponta e a réplica do Morro do Pai Inácio. É o roteiro para quem curte detalhes e curiosidades.'
   },
   completo: {
@@ -241,11 +243,11 @@ const routeDetails = {
 const routeSpecsText = (data) => {
   const stat = (...labels) => data.stats.find(([label]) => labels.includes(label))?.[1] || '';
   return [
-    `Ol\u00e1! Vim pelo site da Caverna Torrinha e gostaria de informa\u00e7\u00f5es sobre o ${data.kicker} e os outros roteiros dispon\u00edveis.`,
+    t('Ol\u00e1! Vim pelo site da Caverna Torrinha e gostaria de informa\u00e7\u00f5es sobre o {rota} e os outros roteiros dispon\u00edveis.', { rota: t(data.kicker) }),
     ['Acesso', stat('Acesso', 'Acesso a p\u00e9')],
     ['Dura\u00e7\u00e3o', stat('Dura\u00e7\u00e3o')],
     ['Valor', stat('Valor por pessoa')]
-  ].map((item) => Array.isArray(item) ? (item[1] ? `${item[0]}: ${item[1]}` : null) : item).filter(Boolean).join('\n');
+  ].map((item) => Array.isArray(item) ? (item[1] ? `${t(item[0])}: ${t(item[1])}` : null) : item).filter(Boolean).join('\n');
 };
 routeCards.forEach((card) => {
   const data = routeDetails[card.dataset.route];
@@ -271,7 +273,7 @@ const updateDepth = () => {
   const progress = Math.min(1, window.scrollY / scrollable);
   const meters = Math.round(progress * maxMeters);
   fill.style.height = `${progress * 100}%`;
-  label.textContent = `${meters.toLocaleString('pt-BR')} m explorados`;
+  label.textContent = `${meters.toLocaleString(window.TorrinhaI18n?.lang === 'en' ? 'en-US' : 'pt-BR')} ${t('m explorados')}`;
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -310,7 +312,7 @@ const setMenuTheme = (dark) => {
   document.body.classList.toggle('menu-dark', dark);
   document.body.classList.toggle('menu-light', !dark);
   menuThemeToggle.setAttribute('aria-pressed', String(dark));
-  menuThemeToggle.textContent = dark ? 'Menu claro' : 'Menu escuro';
+  menuThemeToggle.textContent = t(dark ? 'Menu claro' : 'Menu escuro');
 };
 
 const buildWhatsAppLink = () => {
@@ -319,12 +321,13 @@ const buildWhatsAppLink = () => {
   const telefone = formTelefone?.value.trim();
   const mensagem = formMensagem.value.trim();
   const parts = [
-    'Olá, vim pelo site da Caverna Torrinha.',
-    nome ? `Nome: ${nome}` : null,
-    email ? `E-mail: ${email}` : null,
-    telefone ? `Telefone: ${telefone}` : null,
-    mensagem ? `Mensagem: ${mensagem}` : null,
-    getOrigem() ? `Origem: ${getOrigem()}` : null
+    t('Olá, vim pelo site da Caverna Torrinha.'),
+    nome ? `${t('Nome')}: ${nome}` : null,
+    email ? `${t('E-mail')}: ${email}` : null,
+    telefone ? `${t('Telefone')}: ${telefone}` : null,
+    mensagem ? `${t('Mensagem')}: ${mensagem}` : null,
+    langLine() ? `\n${langLine()}` : null,
+    getOrigem() ? `${langLine() ? '' : '\n'}Origem: ${getOrigem()}` : null
   ].filter(Boolean);
   return `https://wa.me/5575998173833?text=${encodeURIComponent(parts.join('\n'))}`;
 };
@@ -333,16 +336,17 @@ const renderRouteModal = (routeKey) => {
   const data = routeDetails[routeKey];
   if (!data) return;
   routeModalTrigger = document.activeElement;
-  routeModalKicker.textContent = data.kicker;
-  routeModalTitle.textContent = data.title;
-  routeModalSummary.textContent = data.summary;
+  routeModal.dataset.route = routeKey;
+  routeModalKicker.textContent = t(data.kicker);
+  routeModalTitle.textContent = t(data.title);
+  routeModalSummary.textContent = t(data.summary);
   routeModalGrid.innerHTML = data.stats.map(([label, value]) => `
     <div class="route-modal__stat">
-      <span>${label}</span>
-      <strong>${value}</strong>
+      <span>${t(label)}</span>
+      <strong>${t(value)}</strong>
     </div>
   `).join('');
-  routeModalNotes.textContent = data.notes;
+  routeModalNotes.textContent = t(data.notes);
   const oldCta = routeModal.querySelector('.route-modal__whatsapp');
   oldCta?.remove();
   const cta = document.createElement('a');
@@ -352,7 +356,7 @@ const renderRouteModal = (routeKey) => {
   cta.target = '_blank';
   cta.rel = 'noopener';
   cta.href = `https://wa.me/5575998173833?text=${encodeURIComponent(`Olá! Vi o site da Caverna Torrinha e quero reservar o ${data.kicker}.`)}`;
-  cta.textContent = 'Reservar este roteiro no WhatsApp';
+  cta.textContent = t('Reservar este roteiro no WhatsApp');
   routeModal.querySelector('.route-modal__panel').appendChild(cta);
   prepareWhatsApp(cta);
   routeModal.classList.add('is-open');
@@ -376,12 +380,12 @@ const openLightbox = (index) => {
   activeLightboxIndex = index;
   lightboxImg.src = shot.dataset.full || img.src;
   lightboxImg.alt = img.alt || '';
-  lightboxLeftKicker.textContent = info.kicker;
-  lightboxLeftTitle.textContent = info.title;
-  lightboxLeftText.textContent = info.text;
-  lightboxRightKicker.textContent = `Imagem ${index + 1} de ${galleryShots.length}`;
-  lightboxRightTitle.textContent = img.alt || 'Foto ampliada';
-  lightboxRightText.textContent = 'Use as setas para ir para a próxima ou anterior.';
+  lightboxLeftKicker.textContent = t(info.kicker);
+  lightboxLeftTitle.textContent = t(info.title);
+  lightboxLeftText.textContent = t(info.text);
+  lightboxRightKicker.textContent = t('Imagem {n} de {total}', { n: index + 1, total: galleryShots.length });
+  lightboxRightTitle.textContent = img.alt || t('Foto ampliada');
+  lightboxRightText.textContent = t('Use as setas para ir para a próxima ou anterior.');
   lightbox.classList.add('is-open');
   lightbox.setAttribute('aria-hidden', 'false');
   lightboxClose?.focus();
@@ -480,6 +484,13 @@ contactForm?.addEventListener('submit', (event) => {
   document.querySelectorAll('#contactForm input[type="hidden"]').forEach((field) => { field.value = currentUtm[field.name] || ''; });
   if (canTag()) { window.gtag('event', 'formulario_contato_enviado', { roteiro: data.roteiro || '' }); window.gtag('event', 'generate_lead', { roteiro: data.roteiro || '' }); sendConversion('generate_lead'); }
   window.open(url, '_blank', 'noopener');
+});
+document.addEventListener('torrinha:lang', () => {
+  routeCards.forEach((card) => { const data = routeDetails[card.dataset.route]; const button = card.querySelector('.btn-whatsapp'); if (data && button) button.dataset.routeSpecs = routeSpecsText(data); });
+  if (routeModal.classList.contains('is-open') && routeModal.dataset.route) renderRouteModal(routeModal.dataset.route);
+  document.querySelectorAll('.btn-whatsapp').forEach(prepareWhatsApp);
+  setMenuTheme(document.body.classList.contains('menu-dark'));
+  updateDepth();
 });
 updateDepth();
 updateBackgroundMotion();

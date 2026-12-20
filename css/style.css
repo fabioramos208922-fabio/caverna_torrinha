@@ -874,3 +874,117 @@ footer{padding:26px 0 42px;color:var(--muted);border-top:1px solid var(--line)}
   .reveal{opacity:1;transform:none}
   .scroll-bg__layer{transform:none}
 }
+
+/* ===== Ajustes de visual, ícones e celular (dez/2026) ===== */
+.ico{width:1.15em;height:1.15em;fill:currentColor;flex:0 0 auto;vertical-align:-.2em}
+
+/* Seletor de idioma */
+.lang-switch{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#f4efe7;cursor:pointer;position:relative}
+.lang-switch .ico{width:17px;height:17px;opacity:.85}
+.lang-switch select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill%3D'%23f4efe7'%20d%3D'M7%2010l5%205%205-5H7Z'%2F%3E%3C%2Fsvg%3E") no-repeat right 6px center/16px;color:inherit;font:inherit;font-weight:700;font-size:.88rem;letter-spacing:.04em;height:38px;padding:0 26px 0 0;cursor:pointer;outline:none}
+.lang-switch select option{color:#111;background:#fff}
+.lang-switch:focus-within{outline:2px solid var(--amber-2);outline-offset:2px}
+.menu-light .lang-switch{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.08);color:#111}
+.menu-light .lang-switch select{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20fill%3D'%23111'%20d%3D'M7%2010l5%205%205-5H7Z'%2F%3E%3C%2Fsvg%3E")}
+
+/* Botões de WhatsApp com ícone */
+.btn-whatsapp:not(.whatsapp)::before{content:"";width:19px;height:19px;flex:0 0 auto;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M12%202a9.9%209.9%200%200%200-8.56%2014.9L2%2022l5.27-1.38A10%2010%200%201%200%2012%202Zm0%2018a8%208%200%200%201-4.08-1.12l-.29-.16-3.13.82.84-3.05-.18-.31A8%208%200%201%201%2012%2020Zm4.64-5.96c-.25-.13-1.47-.73-1.7-.82-.23-.08-.39-.13-.56.13-.17.25-.65.82-.8.99-.15.17-.3.19-.55.06a6.52%206.52%200%200%201-1.92-1.18%207.18%207.18%200%200%201-1.33-1.65c-.14-.24-.02-.37.11-.5.11-.11.25-.29.38-.44.13-.15.17-.25.26-.41.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.86-.2-.48-.4-.42-.56-.43h-.48c-.17%200-.44.06-.67.31-.23.25-.89.87-.89%202.12s.91%202.46%201.04%202.63c.13.17%201.8%202.75%204.37%203.86.61.26%201.08.42%201.45.54.61.19%201.16.16%201.6.1.49-.07%201.47-.6%201.68-1.18.21-.59.21-1.09.15-1.18-.06-.1-.22-.16-.47-.29Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M12%202a9.9%209.9%200%200%200-8.56%2014.9L2%2022l5.27-1.38A10%2010%200%201%200%2012%202Zm0%2018a8%208%200%200%201-4.08-1.12l-.29-.16-3.13.82.84-3.05-.18-.31A8%208%200%201%201%2012%2020Zm4.64-5.96c-.25-.13-1.47-.73-1.7-.82-.23-.08-.39-.13-.56.13-.17.25-.65.82-.8.99-.15.17-.3.19-.55.06a6.52%206.52%200%200%201-1.92-1.18%207.18%207.18%200%200%201-1.33-1.65c-.14-.24-.02-.37.11-.5.11-.11.25-.29.38-.44.13-.15.17-.25.26-.41.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.86-.2-.48-.4-.42-.56-.43h-.48c-.17%200-.44.06-.67.31-.23.25-.89.87-.89%202.12s.91%202.46%201.04%202.63c.13.17%201.8%202.75%204.37%203.86.61.26%201.08.42%201.45.54.61.19%201.16.16%201.6.1.49-.07%201.47-.6%201.68-1.18.21-.59.21-1.09.15-1.18-.06-.1-.22-.16-.47-.29Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.route .btn-whatsapp{gap:10px}
+footer .btn-whatsapp{background:linear-gradient(180deg,#35d66f,#19a957);color:#062b16;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 22px rgba(25,169,87,.28);white-space:normal;text-align:center;margin-top:6px}
+.whatsapp{bottom:calc(16px + env(safe-area-inset-bottom))}
+
+/* Só o botão principal do topo pulsa (os outros ficam parados) */
+.btn-primary{animation:none}
+.actions .btn-primary{animation:pulseGlow 3.6s ease-in-out infinite}
+
+/* Lista dos roteiros com ícones */
+.route ul{list-style:none;padding:0;display:grid;gap:7px}
+.route li{display:flex;align-items:center;gap:9px}
+.route li::before{content:"";width:16px;height:16px;flex:0 0 auto;background:var(--amber-2);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M3%2020v-2h4v-4h4v-4h4V6h6v2h-4v4h-4v4H9v4H3Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M3%2020v-2h4v-4h4v-4h4V6h6v2h-4v4h-4v4H9v4H3Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.route li:nth-child(2)::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M12%202a10%2010%200%201%200%200%2020%2010%2010%200%200%200%200-20Zm0%202a8%208%200%201%201%200%2016%208%208%200%200%201%200-16Zm-1%203v5.41l3.8%203.8%201.4-1.42L13%2011.59V7h-2Z'%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M12%202a10%2010%200%201%200%200%2020%2010%2010%200%200%200%200-20Zm0%202a8%208%200%201%201%200%2016%208%208%200%200%201%200-16Zm-1%203v5.41l3.8%203.8%201.4-1.42L13%2011.59V7h-2Z'%2F%3E%3C%2Fsvg%3E")}
+.route li:nth-child(3)::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M13%202%204%2014h6l-1%208%209-12h-6l1-8Z'%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M13%202%204%2014h6l-1%208%209-12h-6l1-8Z'%2F%3E%3C%2Fsvg%3E")}
+.route-price{font-size:1.05rem}
+.route-meta{margin-top:auto;padding-top:6px}
+
+/* Informações práticas com ícones */
+.info-item strong{display:flex;align-items:center;gap:9px}
+.info-item strong .ico{width:20px;height:20px;padding:5px;box-sizing:content-box;border-radius:9px;background:rgba(241,169,75,.12);color:var(--amber-2)}
+
+/* Contato */
+.contact .card p{position:relative;padding-left:32px;margin:0 0 14px}
+.contact .card p:last-child{margin-bottom:0}
+.contact .card p > .ico{position:absolute;left:0;top:.15em;color:var(--amber-2);width:20px;height:20px}
+.contact .card a,.two-col .card a{color:var(--amber-2);text-decoration:underline;text-decoration-color:rgba(255,203,115,.4);text-underline-offset:3px;padding:6px 0;display:inline-block}
+
+/* Rodapé */
+.footer-line{display:flex;gap:10px;align-items:flex-start}
+.footer-line .ico{margin-top:.2em;color:var(--amber-2)}
+.footer-link{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.footer-link .ico{color:var(--amber-2)}
+.footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.footer-legal a{display:inline-block;padding:10px 0}
+
+/* Perguntas frequentes: área de toque maior e sinal de + / − */
+#faq details{padding:0;overflow:hidden;transition:border-color .2s ease}
+#faq details[open]{border-color:rgba(241,169,75,.3)}
+#faq summary{list-style:none;position:relative;display:flex;align-items:center;min-height:56px;padding:14px 56px 14px 18px}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(241,169,75,.14);color:var(--amber-2);font-weight:700;font-size:1.1rem;line-height:1}
+#faq details[open] summary::after{content:"\2212"}
+#faq details p{margin:0;padding:0 18px 18px}
+
+/* Vídeos e mapa */
+.video-frame video{object-fit:cover}
+.map{background:#1d1915}
+
+/* Em celular e tablet, sem efeito de "levantar" ao tocar */
+@media (hover:none){
+  .card:hover,.shot:hover,.hero-panel:hover,.btn:hover,.whatsapp:hover{transform:none}
+}
+
+/* ===== Celular ===== */
+@media (max-width: 899px){
+  header{position:sticky}
+  .topbar{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 6px}
+  .menu-tools{display:contents}
+  .brand{width:auto;flex:1 1 auto;min-width:0;gap:10px}
+  .theme-toggle{display:none}
+  .lang-switch{order:1;height:36px;padding-left:10px}
+  .lang-switch select{height:34px}
+  .social-links{order:2;gap:6px}
+  .social-link{width:36px;height:36px}
+  nav{order:3;flex:1 1 100%;flex-wrap:nowrap;justify-content:flex-start;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -8px;padding:0 8px 2px;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 18px),transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;padding:9px 13px;font-size:.92rem;background:rgba(255,255,255,.04)}
+
+  .hero{padding:28px 0 20px}
+  h1{max-width:none;font-size:clamp(2.2rem,10.5vw,3.2rem)}
+  .lead{margin-top:14px}
+  .actions{margin-top:22px}
+  .actions .btn{flex:1 1 auto}
+  .hero-panel{min-height:380px}
+  .panel-data{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:0;gap:8px;left:12px;right:12px;bottom:12px}
+  .stat{padding:10px 8px;text-align:center}
+  .stat strong{font-size:.98rem}
+  .stat span{font-size:.76rem;display:block;line-height:1.25}
+
+  section{padding:34px 0}
+  .section-head{gap:10px}
+  .card{padding:16px}
+  .gallery{gap:8px}
+  .map{min-height:280px}
+  .cookie-banner{flex-wrap:wrap}
+  .cookie-banner p{font-size:.8rem;line-height:1.4;flex:1 1 100%}
+  .cookie-banner>div{width:100%}
+  .cookie-banner .btn{flex:1 1 0;min-height:40px;font-size:.85rem}
+  .whatsapp{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:84px}
+}
+
+@media (max-width: 380px){
+  .brand span{font-size:.95rem}
+  .social-link{width:34px;height:34px}
+  .social-links{gap:4px}
+}
+
