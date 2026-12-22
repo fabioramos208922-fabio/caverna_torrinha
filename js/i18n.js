@@ -315,8 +315,8 @@
     ['Detalhes da Torrinha', 'Torrinha details', 'Detalles de Torrinha'],
     ['Texturas e formas naturais que revelam a riqueza geológica das galerias.', 'Natural textures and shapes that reveal the geological richness of the galleries.', 'Texturas y formas naturales que revelan la riqueza geológica de las galerías.'],
     // Título e descrição da página
-    ['Caverna Torrinha em Iraquara | Passeio guiado na Chapada Diamantina', 'Torrinha Cave in Iraquara | Guided cave tour in Chapada Diamantina, Brazil', 'Cueva Torrinha en Iraquara | Paseo guiado en la Chapada Diamantina, Brasil'],
-    ['Passeio guiado na Caverna Torrinha, em Iraquara, Chapada Diamantina (BA): flores de aragonita, agulhas de gipsita e 4 roteiros a partir de R$ 40, todos os dias.', 'Guided tours of Torrinha Cave in Iraquara, Chapada Diamantina, Brazil: aragonite flowers, gypsum needles and 4 tours from R$ 40, every day.', 'Paseo guiado por la Cueva Torrinha, en Iraquara, Chapada Diamantina, Brasil: flores de aragonita, agujas de yeso y 4 recorridos desde R$ 40, todos los días.']
+    ['Caverna Torrinha 2027 | Passeio guiado em Iraquara, Chapada Diamantina', 'Torrinha Cave 2027 | Guided cave tour in Iraquara, Chapada Diamantina, Brazil', 'Cueva Torrinha 2027 | Paseo guiado en Iraquara, Chapada Diamantina, Brasil'],
+    ['Passeio guiado 2027 na Caverna Torrinha, em Iraquara, Chapada Diamantina (BA): flores de aragonita, agulhas de gipsita e 4 roteiros a partir de R$ 40, todos os dias.', '2027 guided tours of Torrinha Cave in Iraquara, Chapada Diamantina, Brazil: aragonite flowers, gypsum needles and 4 tours from R$ 40, every day.', 'Paseo guiado 2027 por la Cueva Torrinha, en Iraquara, Chapada Diamantina, Brasil: flores de aragonita, agujas de yeso y 4 recorridos desde R$ 40, todos los días.']
   ];
 
   const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
