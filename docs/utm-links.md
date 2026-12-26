@@ -1,5 +1,8 @@
 # Links com rastreamento (de onde o visitante veio)
 
+> **Desde 25/12/2026 a linha "Origem: …" não vai mais na mensagem do WhatsApp**, a pedido do dono. A origem continua
+> indo para o Google Analytics nos cliques. Os exemplos de mensagem abaixo são de antes dessa mudança.
+
 Toda mensagem que chega pelo WhatsApp do site termina com uma linha **"Origem: …"**
 dizendo de onde a pessoa veio. O Google Analytics recebe a mesma informação.
 

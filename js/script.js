@@ -51,7 +51,7 @@ try {
 } catch {}
 const getOrigem = () => utm.origem(currentUtm);
 const trackingData = () => Object.fromEntries(Object.entries(currentUtm).filter(([, v]) => v));
-const prepareWhatsApp = (button) => { if (!button.dataset.waBase) button.dataset.waBase = button.getAttribute('href') || ''; const url = new URL(button.dataset.waBase, window.location.href); if (!button.dataset.waText) button.dataset.waText = url.searchParams.get('text') || ''; const text = button.dataset.routeSpecs || t(button.dataset.waText); const origem = getOrigem(); const extra = [langLine(), origem ? `Origem: ${origem}` : ''].filter(Boolean).join('\n'); url.searchParams.set('text', extra ? `${text}
+const prepareWhatsApp = (button) => { if (!button.dataset.waBase) button.dataset.waBase = button.getAttribute('href') || ''; const url = new URL(button.dataset.waBase, window.location.href); if (!button.dataset.waText) button.dataset.waText = url.searchParams.get('text') || ''; const text = button.dataset.routeSpecs || t(button.dataset.waText); const origem = getOrigem(); const extra = langLine(); url.searchParams.set('text', extra ? `${text}
 
 ${extra}` : text); button.href = url.toString(); button.dataset.utmOrigem = origem; if (new URLSearchParams(window.location.search).get('utm_debug') === '1') console.debug('[UTM]', { captured: currentUtm, origem, href: button.href }); };
 const canTag = () => typeof window.gtag === 'function';
@@ -322,8 +322,7 @@ const buildWhatsAppLink = () => {
     email ? `${t('E-mail')}: ${email}` : null,
     telefone ? `${t('Telefone')}: ${telefone}` : null,
     mensagem ? `${t('Mensagem')}: ${mensagem}` : null,
-    langLine() ? `\n${langLine()}` : null,
-    getOrigem() ? `${langLine() ? '' : '\n'}Origem: ${getOrigem()}` : null
+    langLine() ? `\n${langLine()}` : null
   ].filter(Boolean);
   return `https://wa.me/5575998173833?text=${encodeURIComponent(parts.join('\n'))}`;
 };
