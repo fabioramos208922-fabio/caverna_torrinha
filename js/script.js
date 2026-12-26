@@ -243,7 +243,7 @@ const routeDetails = {
 // WhatsApp tratar esses números como ditos pelo cliente. Em outro idioma, o nome original vai junto.
 const routeSpecsText = (data) => {
   const nome = t(data.kicker);
-  return t('Olá! Vim pelo site da Caverna Torrinha e quero reservar o {rota}.', { rota: nome === data.kicker ? nome : `${nome} (${data.kicker})` });
+  return t('Olá! Vim pelo site da Caverna Torrinha e gostaria de saber mais informações sobre o {rota}.', { rota: nome === data.kicker ? nome : `${nome} (${data.kicker})` });
 };
 routeCards.forEach((card) => {
   const data = routeDetails[card.dataset.route];
@@ -350,7 +350,7 @@ const renderRouteModal = (routeKey) => {
   cta.dataset.routeSpecs = routeSpecsText(data);
   cta.target = '_blank';
   cta.rel = 'noopener';
-  cta.href = `https://wa.me/5575998173833?text=${encodeURIComponent(`Olá! Vim pelo site da Caverna Torrinha e quero reservar o ${data.kicker}.`)}`;
+  cta.href = `https://wa.me/5575998173833?text=${encodeURIComponent(`Olá! Vim pelo site da Caverna Torrinha e gostaria de saber mais informações sobre o ${data.kicker}.`)}`;
   cta.textContent = t('Reservar este roteiro no WhatsApp');
   routeModal.querySelector('.route-modal__panel').appendChild(cta);
   prepareWhatsApp(cta);
