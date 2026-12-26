@@ -239,15 +239,11 @@ const routeDetails = {
     notes: 'É a melhor opção para quem quer sair com a noção mais completa da geologia, do percurso e das principais formações do local.'
   }
 };
-// Mensagem do roteiro: só entra a linha que tem valor (ex.: Raridades não tem distância).
+// Mensagem do roteiro: curta, com um pedido só e sem números. Preço, distância e duração aqui faziam o robô do
+// WhatsApp tratar esses números como ditos pelo cliente. Em outro idioma, o nome original vai junto.
 const routeSpecsText = (data) => {
-  const stat = (...labels) => data.stats.find(([label]) => labels.includes(label))?.[1] || '';
-  return [
-    t('Ol\u00e1! Vim pelo site da Caverna Torrinha e gostaria de informa\u00e7\u00f5es sobre o {rota} e os outros roteiros dispon\u00edveis.', { rota: t(data.kicker) }),
-    ['Acesso', stat('Acesso', 'Acesso a p\u00e9')],
-    ['Dura\u00e7\u00e3o', stat('Dura\u00e7\u00e3o')],
-    ['Valor', stat('Valor por pessoa')]
-  ].map((item) => Array.isArray(item) ? (item[1] ? `${t(item[0])}: ${t(item[1])}` : null) : item).filter(Boolean).join('\n');
+  const nome = t(data.kicker);
+  return t('Olá! Vim pelo site da Caverna Torrinha e quero reservar o {rota}.', { rota: nome === data.kicker ? nome : `${nome} (${data.kicker})` });
 };
 routeCards.forEach((card) => {
   const data = routeDetails[card.dataset.route];
@@ -355,7 +351,7 @@ const renderRouteModal = (routeKey) => {
   cta.dataset.routeSpecs = routeSpecsText(data);
   cta.target = '_blank';
   cta.rel = 'noopener';
-  cta.href = `https://wa.me/5575998173833?text=${encodeURIComponent(`Olá! Vi o site da Caverna Torrinha e quero reservar o ${data.kicker}.`)}`;
+  cta.href = `https://wa.me/5575998173833?text=${encodeURIComponent(`Olá! Vim pelo site da Caverna Torrinha e quero reservar o ${data.kicker}.`)}`;
   cta.textContent = t('Reservar este roteiro no WhatsApp');
   routeModal.querySelector('.route-modal__panel').appendChild(cta);
   prepareWhatsApp(cta);
