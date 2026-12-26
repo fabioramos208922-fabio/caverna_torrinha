@@ -481,8 +481,11 @@ contactForm?.addEventListener('submit', (event) => {
   if (canTag()) { window.gtag('event', 'formulario_contato_enviado', { roteiro: data.roteiro || '' }); window.gtag('event', 'generate_lead', { roteiro: data.roteiro || '' }); sendConversion('generate_lead'); }
   window.open(url, '_blank', 'noopener');
 });
+const refreshRouteMessages = () => routeCards.forEach((card) => { const data = routeDetails[card.dataset.route]; const button = card.querySelector('.btn-whatsapp'); if (data && button) button.dataset.routeSpecs = routeSpecsText(data); });
+// Na primeira visita, o idioma do navegador pode ser aplicado depois deste script, sem avisar.
+window.addEventListener('load', () => { refreshRouteMessages(); document.querySelectorAll('.btn-whatsapp').forEach(prepareWhatsApp); });
 document.addEventListener('torrinha:lang', () => {
-  routeCards.forEach((card) => { const data = routeDetails[card.dataset.route]; const button = card.querySelector('.btn-whatsapp'); if (data && button) button.dataset.routeSpecs = routeSpecsText(data); });
+  refreshRouteMessages();
   if (routeModal.classList.contains('is-open') && routeModal.dataset.route) renderRouteModal(routeModal.dataset.route);
   document.querySelectorAll('.btn-whatsapp').forEach(prepareWhatsApp);
   setMenuTheme(document.body.classList.contains('menu-dark'));
