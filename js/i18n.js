@@ -120,6 +120,7 @@
     ['Grupos', 'Groups', 'Grupos'],
     ['Grupos e excursões', 'Groups and excursions', 'Grupos y excursiones'],
     ['1 pessoa', '1 person', '1 persona'],
+    ['+10 pessoas', 'Over 10 people', '+10 personas'],
     ['2 a 10 pessoas', '2 to 10 people', '2 a 10 personas'],
     ['Mais de 10 pessoas', 'More than 10 people', 'Más de 10 personas'],
     ['Valores por pessoa. Família: de 2 a 10 pessoas. Grupos e excursões: mais de 10 pessoas.', 'Prices per person in Brazilian reais (BRL). Family: 2 to 10 people. Groups and excursions: more than 10 people.', 'Precios por persona en reales (BRL). Familia: de 2 a 10 personas. Grupos y excursiones: más de 10 personas.'],
