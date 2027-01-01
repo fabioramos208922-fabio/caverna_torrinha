@@ -30,6 +30,7 @@ Informações do site:
 - Roteiro Joias: cerca de 1,2 km, duração média de 1h30, esforço moderado; destaca flores de aragonita, helictites e agulhas de gipsita.
 - Roteiro Diferencial Torrinha: inclui a bolha de calcita com flor de aragonita, o Salão dos Vulcões, helictite com flor na ponta e a réplica do Morro do Pai Inácio.
 - Roteiro Raridades: reúne os roteiros anteriores, cerca de 3 km, duração de até 2h30 e esforço moderado a avançado.
+- Agulhas de gipsita: há agulhas que podem ser vistas na visita; as de quase 70 cm ficam em área preservada e não são abertas ao público.
 - Contato: WhatsApp (75) 99817-3833; Instagram @cavernatorrinha_oficial.`;
 
 const getOfficialSiteText = async () => {
