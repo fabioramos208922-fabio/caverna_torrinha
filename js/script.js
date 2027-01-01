@@ -211,31 +211,31 @@ let routeModalTrigger = null;
 let lightboxTrigger = null;
 const routeDetails = {
   capitao: {
-    kicker: 'Roteiro do Capitão',
+    kicker: 'Roteiro Descoberta',
     title: 'O percurso mais histórico',
     summary: 'Esse é o roteiro ideal para quem quer sentir a origem da exploração da Torrinha, com caminhada mais curta e leitura clara das formações clássicas.',
-    stats: [['Acesso a pé', 'Cerca de 700 m'], ['Duração', 'Aproximadamente 1h'], ['Esforço', 'Leve'], ['Perfil', 'Primeira visita'], ['Valor por pessoa', 'R$ 40,00']],
+    stats: [['Acesso a pé', 'Cerca de 700 m'], ['Duração', 'Aproximadamente 1h'], ['Esforço', 'Leve'], ['Perfil', 'Primeira visita'], ['Valor individual', 'R$ 55,00'], ['Família, 2 a 10 (por pessoa)', 'R$ 50,00'], ['Grupos, mais de 10 (por pessoa)', 'R$ 40,00']],
     notes: 'Pontos fortes: estalactites, estalagmites, colunas e cortinas. Ótimo para uma visita introdutória sem perder a atmosfera da caverna.'
   },
   valery: {
-    kicker: 'Roteiro Valery',
+    kicker: 'Roteiro Joias',
     title: 'O percurso mais fotogênico',
     summary: 'Voltado para formações raras e enquadramentos mais impressionantes, com destaque para detalhes delicados e cristais curiosos.',
-    stats: [['Acesso a pé', 'Cerca de 1,2 km'], ['Duração', 'Aproximadamente 1h30'], ['Esforço', 'Moderado'], ['Perfil', 'Melhor para fotos'], ['Valor por pessoa', 'R$ 70,00']],
+    stats: [['Acesso a pé', 'Cerca de 1,2 km'], ['Duração', 'Aproximadamente 1h30'], ['Esforço', 'Moderado'], ['Perfil', 'Melhor para fotos'], ['Valor individual', 'R$ 100,00'], ['Família, 2 a 10 (por pessoa)', 'R$ 90,00'], ['Grupos, mais de 10 (por pessoa)', 'R$ 80,00']],
     notes: 'Pontos fortes: flores de aragonita, helictites e agulhas de gipsita. Boa escolha para quem quer ver mais variedade geológica.'
   },
   raridades: {
-    kicker: 'Roteiro das Raridades',
+    kicker: 'Roteiro Diferencial Torrinha',
     title: 'O percurso mais detalhado',
     summary: 'Esse roteiro junta algumas das formações mais incomuns da Torrinha em um trajeto pensado para quem quer observar tudo com calma.',
-    stats: [['Acesso', 'Cerca de 2,0 km'], ['Duração', 'Aproximadamente 1h40'], ['Esforço', 'Moderado'], ['Valor por pessoa', 'R$ 80,00'], ['Destaque', 'Bolha de calcita com flor']],
+    stats: [['Acesso', 'Cerca de 2,0 km'], ['Duração', 'Aproximadamente 1h40'], ['Esforço', 'Moderado'], ['Valor individual', 'R$ 120,00'], ['Família, 2 a 10 (por pessoa)', 'R$ 110,00'], ['Grupos, mais de 10 (por pessoa)', 'R$ 100,00'], ['Destaque', 'Bolha de calcita com flor']],
     notes: 'Inclui o Salão dos Vulcões, helictite com flor na ponta e a réplica do Morro do Pai Inácio. É o roteiro para quem curte detalhes e curiosidades.'
   },
   completo: {
-    kicker: 'Roteiro Completo',
+    kicker: 'Roteiro Raridades',
     title: 'A experiência mais ampla',
     summary: 'Une os trechos principais e entrega a leitura mais completa da caverna, com um panorama mais rico da Torrinha como um todo.',
-    stats: [['Acesso', 'Cerca de 3,0 km'], ['Duração', 'Até 2h30'], ['Esforço', 'Moderado a avançado'], ['Perfil', 'Imersão total'], ['Valor por pessoa', 'R$ 150,00']],
+    stats: [['Acesso', 'Cerca de 3,0 km'], ['Duração', 'Até 2h30'], ['Esforço', 'Moderado a avançado'], ['Perfil', 'Imersão total'], ['Valor individual', 'R$ 200,00'], ['Família, 2 a 10 (por pessoa)', 'R$ 170,00'], ['Grupos, mais de 10 (por pessoa)', 'R$ 150,00']],
     notes: 'É a melhor opção para quem quer sair com a noção mais completa da geologia, do percurso e das principais formações do local.'
   }
 };

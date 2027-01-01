@@ -21,15 +21,15 @@ Informações do site:
 - A Caverna Torrinha fica na zona rural de Iraquara-BA, a cerca de 15 km do centro de Iraquara, 1 km da BA-122 e 64 km de Lençóis.
 - Funcionamento: todos os dias, das 8h às 17h.
 - Reservas não são obrigatórias, exceto para grupos grandes ou alta temporada.
-- Preços informados no site: de R$ 40 no passeio mais simples até R$ 150 no roteiro completo. Confirme valores atuais pelo WhatsApp.
+- Preços por pessoa (individual / família de 2 a 10 pessoas / grupos e excursões com mais de 10 pessoas): Roteiro Descoberta R$ 55 / R$ 50 / R$ 40; Roteiro Joias R$ 100 / R$ 90 / R$ 80; Roteiro Diferencial Torrinha R$ 120 / R$ 110 / R$ 100; Roteiro Raridades R$ 200 / R$ 170 / R$ 150.
 - Guia é obrigatório. Capacete e lanterna são fornecidos. O terreno é irregular e possui escadas; pode haver limitação para pessoas com mobilidade reduzida.
 - Crianças devem estar acompanhadas por um adulto responsável. Recomenda-se levar apenas água e usar calçado fechado.
 - A caverna possui 14,5 km mapeados e 2,5 km acessíveis à visitação, dentro da APA Marimbus-Iraquara.
 - Se perguntarem quantos quilômetros a caverna tem, responda: a Caverna Torrinha tem 14,5 km mapeados, dos quais 2,5 km são acessíveis à visitação.
-- Roteiro do Capitão: cerca de 700 m, duração média de 1 hora, esforço leve; inclui estalactites, estalagmites, colunas e cortinas.
-- Roteiro Valery: cerca de 1,2 km, duração média de 1h30, esforço moderado; destaca flores de aragonita, helictites e agulhas de gipsita.
-- Roteiro das Raridades: inclui a bolha de calcita com flor de aragonita, o Salão dos Vulcões, helictite com flor na ponta e a réplica do Morro do Pai Inácio.
-- Roteiro Completo: reúne os roteiros anteriores, cerca de 3 km, duração de até 2h30 e esforço moderado a avançado.
+- Roteiro Descoberta: cerca de 700 m, duração média de 1 hora, esforço leve; inclui estalactites, estalagmites, colunas e cortinas.
+- Roteiro Joias: cerca de 1,2 km, duração média de 1h30, esforço moderado; destaca flores de aragonita, helictites e agulhas de gipsita.
+- Roteiro Diferencial Torrinha: inclui a bolha de calcita com flor de aragonita, o Salão dos Vulcões, helictite com flor na ponta e a réplica do Morro do Pai Inácio.
+- Roteiro Raridades: reúne os roteiros anteriores, cerca de 3 km, duração de até 2h30 e esforço moderado a avançado.
 - Contato: WhatsApp (75) 99817-3833; Instagram @cavernatorrinha_oficial.`;
 
 const getOfficialSiteText = async () => {
