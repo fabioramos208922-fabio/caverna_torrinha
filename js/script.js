@@ -191,7 +191,7 @@ window.addEventListener('scroll', () => {
     scrollTicking = true;
   }
 }, { passive: true });
-const routeCards = Array.from(document.querySelectorAll('.route[data-route]'));
+const routeCards = Array.from(document.querySelectorAll('.price-row[data-route]'));
 const bgImages = [
   'assets/opt/3flor.webp',
   'assets/opt/agulha-1.webp',
