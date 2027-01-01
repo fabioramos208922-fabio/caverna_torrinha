@@ -232,6 +232,7 @@ section{padding:42px 0}
   font-family:"JetBrains Mono",monospace;font-size:.8rem;padding:7px 10px;border-radius:999px;
   background:rgba(241,169,75,.12);color:var(--amber-2);border:1px solid rgba(241,169,75,.18)
 }
+.card>.tag{display:inline-block;line-height:1.2;margin-bottom:14px}
 
 /* History / features */
 .feature-band,.note-band{
