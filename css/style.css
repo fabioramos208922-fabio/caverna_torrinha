@@ -1003,7 +1003,7 @@ footer .btn-whatsapp{background:linear-gradient(180deg,#35d66f,#19a957);color:#0
 .price-table__name{display:block;font-size:1.15rem;font-weight:700;color:#fff}
 .price-table__desc{font-size:.95rem;color:#f0ebe2;max-width:38ch}
 .price-table td strong{font-size:1.3rem;color:#fff;white-space:nowrap}
-.price-table__label{display:none}
+.price-table__label,.price-table .price-table__qty{display:none}
 .price-row>*{background:var(--tier)}
 .price-row>:first-child,.price-table thead th:first-child{border-radius:12px 0 0 12px}
 .price-row>:last-child,.price-table thead th:last-child{border-radius:0 12px 12px 0}
@@ -1019,5 +1019,6 @@ footer .btn-whatsapp{background:linear-gradient(180deg,#35d66f,#19a957);color:#0
   .price-table .price-row>*{background:none;padding:0;border-radius:0}
   .price-table .price-row>th,.price-table .price-row>.price-table__desc{grid-column:1/-1;max-width:none}
   .price-table .price-row>.price-table__desc{margin:8px 0 12px}
-  .price-table__label{display:block;font-size:.84rem;color:#e4dccf}
+  .price-table__label{display:block;font-size:.95rem;font-weight:600;color:#fff}
+  .price-table .price-table__qty{display:block;margin:0 0 4px;font-size:.78rem;white-space:nowrap}
 }
